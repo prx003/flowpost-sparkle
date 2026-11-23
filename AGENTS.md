@@ -19,3 +19,4 @@
 - Keep music selection and preview editing in the shared MusicPicker; stream catalog previews only in the editor and save title/artist through the existing content fields, because preview playback is not a published soundtrack.
 - Keep account verification in AccountVerification with account-specific field definitions; never persist identity details or documents locally or claim submission before private storage and review persistence are connected.
 - Keep Capacitor Android/iOS projects pointed at the explicit HTTPS published origin with a bundled connection-error page; the TanStack Start app requires hosted SSR and must not be treated as static Vite output. Keep signing secrets outside source control.
+- Keep the public Supabase URL and publishable key in `src/integrations/supabase/projectConfig.ts` as fallbacks; never put service-role keys there, so browser auth works without reserved environment names.
