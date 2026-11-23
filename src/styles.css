@@ -81,6 +81,7 @@
     background-color: var(--color-background);
     color: var(--color-foreground);
     font-family: var(--font-sans);
+    padding-top: env(safe-area-inset-top, 0px);
   }
   h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: 0; }
 }

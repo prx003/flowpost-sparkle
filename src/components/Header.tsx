@@ -8,7 +8,7 @@ import { useAuth } from "@/lib/auth";
 import { supabase } from "@/integrations/supabase/client";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 
-const linkCls = "relative grid h-10 w-10 place-items-center rounded-xl text-muted-foreground transition hover:bg-secondary hover:text-foreground";
+const linkCls = "relative grid h-11 w-11 place-items-center rounded-xl text-muted-foreground transition hover:bg-secondary hover:text-foreground";
 const active = { className: "!text-primary bg-secondary" };
 
 export function Header() {
@@ -63,7 +63,7 @@ export function Header() {
         <Link to="/" className="min-w-0"><Wordmark /></Link>
         {userId ? (
           <>
-            <nav className="hidden items-center gap-1 sm:flex">{nav}</nav>
+            <nav aria-label="Primary navigation" className="hidden items-center gap-1 sm:flex">{nav}</nav>
             <div className="flex items-center gap-1">
               <Link to="/saved" className={linkCls} activeProps={active} aria-label="Favourites">
                 <Heart className="h-5 w-5" />
@@ -93,7 +93,7 @@ export function Header() {
         )}
       </div>
       {userId && (
-        <div className="flex items-center justify-around border-t border-border/60 px-2 py-1.5 sm:hidden">{nav}</div>
+        <nav aria-label="Primary navigation" className="fixed inset-x-0 bottom-0 z-40 flex items-center justify-around border-t border-border/60 bg-background/95 px-2 pt-1.5 pb-[calc(env(safe-area-inset-bottom)+0.375rem)] backdrop-blur-xl sm:hidden">{nav}</nav>
       )}
       {open && userId && (
         <div className="space-y-1 border-t border-border/60 p-3 sm:hidden" onClick={() => setOpen(false)}>

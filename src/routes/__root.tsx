@@ -53,7 +53,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
   head: () => ({
     meta: [
       { charSet: "utf-8" },
-      { name: "viewport", content: "width=device-width, initial-scale=1" },
+      { name: "viewport", content: "width=device-width, initial-scale=1, viewport-fit=cover" },
       { title: "SAC Community" },
       { name: "description", content: "SAC Community — share posts, reels, stories and connect with people and businesses." },
       { property: "og:type", content: "website" },
@@ -95,7 +95,7 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       <AuthProvider>
         <Header />
-        <main className="min-h-[calc(100vh-4rem)]">
+        <main className="min-h-[calc(100vh-4rem)] pb-[calc(4rem+env(safe-area-inset-bottom))] sm:pb-0">
           <Outlet />
         </main>
         <Toaster position="top-center" />
